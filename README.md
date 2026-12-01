@@ -439,3 +439,21 @@ Hal ini karena `PanelBuku` bertugas menampilkan komponen, sedangkan `BukuControl
 Alat yang digunakan: Claude (Anthropic).
 
 Keperluan: memahami modul Praktikum 10, memandu pembuatan proyek p10-mvc-siperpus di NetBeans, memperbaiki error, dan membantu menyusun draf jawaban eksperimen yang kemudian saya periksa sendiri.
+
+# p11-jdbc-dasar
+
+## Tangkapan Layar Keluaran CrudAnggotaKonsol
+
+![Keluaran CrudAnggotaKonsol](p11-jdbc-dasar/screenshoots/CRUDAnggotaKonsol.png)
+
+## Jawaban Eksperimen Praktikum 6
+
+1. **MySQL dihentikan, lalu `UjiKoneksi` dijalankan.** Muncul pesan "Koneksi gagal: ..." karena aplikasi tidak bisa menghubungi server MySQL yang sedang mati.
+2. **`config.properties` diganti nama menjadi `config.txt`.** Terjadi `IllegalStateException` dari method `bacaKonfigurasi()` di kelas `KoneksiDatabase`, karena file konfigurasi tidak ditemukan.
+3. **Kode `PBO-101` diubah menjadi `PBO-001`.** INSERT ditolak karena kode sudah dipakai buku lain. Constraint yang bekerja adalah `UNIQUE` pada kolom `kode`.
+4. **Baris `ps.setString(1, "%" + kata + "%")` dihapus.** Terjadi `SQLException` karena parameter `?` pada query belum diisi nilai.
+
+## Deklarasi Penggunaan AI
+
+Alat yang digunakan: Claude (Anthropic).
+Keperluan: memahami modul, membantu menyiapkan kode dan memperbaiki error, serta menyusun draf jawaban eksperimen yang saya periksa dengan menjalankannya sendiri.
