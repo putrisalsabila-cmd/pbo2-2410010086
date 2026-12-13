@@ -457,3 +457,54 @@ Keperluan: memahami modul Praktikum 10, memandu pembuatan proyek p10-mvc-siperpu
 
 Alat yang digunakan: Claude (Anthropic).
 Keperluan: memahami modul, membantu menyiapkan kode dan memperbaiki error, serta menyusun draf jawaban eksperimen yang saya periksa dengan menjalankannya sendiri.
+
+# p12-dao-jdbc-siperpus
+
+Tugas Pertemuan 12 PBO 2: Integrasi GUI dan Database dengan DAO.
+Putri Sal Sabila (2410010086)
+
+Data buku pada aplikasi SiPerpus disimpan di MySQL (database `pbo2_perpustakaan`) melalui `BukuDaoJdbc`. View dan controller dari Pertemuan 10 tetap dipakai.
+
+## Cara Menjalankan
+
+1. Start MySQL di XAMPP.
+2. Impor skrip di folder `database` lewat phpMyAdmin.
+3. Salin `config.example.properties` menjadi `config.properties`.
+4. Clean and Build, lalu Run `AplikasiBuku`.
+
+## Jawaban Eksperimen Praktikum 6
+
+### Eksperimen 1: tambah buku, tutup aplikasi, jalankan lagi
+
+Buku yang saya tambahkan: IOT-001, Smart Security, Joko Awar, tahun 2024, stok 2.
+
+Setelah aplikasi ditutup dan dijalankan lagi, buku IOT-001 **tetap tampil** di tabel (9 buku), karena disimpan di tabel `buku` pada MySQL. Pada aplikasi Pertemuan 10 (`BukuDaoMemori`) buku yang ditambahkan **hilang** dan daftar kembali ke data contoh, karena data hanya disimpan di `List` dalam memori selama aplikasi berjalan.
+
+### Eksperimen 2: hapus buku PBO-001
+
+Penghapusan **ditolak** karena buku PBO-001 sudah dipakai di tabel `peminjaman`, sehingga foreign key di MySQL melarang baris buku itu dihapus. MySQL melempar `SQLIntegrityConstraintViolationException`. Exception itu ditangkap di method `hapus()` pada `BukuDaoJdbc`, lalu dibungkus menjadi `DataAksesException` dengan pesan "Buku tidak dapat dihapus karena sudah memiliki riwayat peminjaman." Pesan itu diteruskan ke `BukuController.jalankan()`, yang menampilkannya lewat `view.tampilkanKesalahan()`.
+
+Pesan yang tampil di layar saya: kotak "Tidak Dapat Diproses" berisi "Buku tidak dapat dihapus karena sudah memiliki riwayat peminjaman." dengan detail dari MySQL: *Cannot delete or update a parent row: a foreign key constraint fails (`pbo2_perpustakaan`.`peminjaman`, CONSTRAINT `fk_peminjaman_buku` FOREIGN KEY (`buku_id`) REFERENCES `buku` (`id`))*.
+
+### Eksperimen 3: MySQL dihentikan, lalu klik Cari
+
+Yang tampil adalah kotak pesan "Tidak Dapat Diproses" berisi "Data buku gagal dibaca." dengan detail *Communications link failure. The last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.* Aplikasi **tidak berhenti**, karena `SQLException` dibungkus menjadi `DataAksesException` dan ditangkap di satu tempat, yaitu `jalankan()` di controller. Setelah MySQL dijalankan lagi, tombol Cari berfungsi normal.
+
+### Eksperimen 4: UPDATE lewat phpMyAdmin, lalu klik Cari
+
+Tabel di aplikasi **langsung berubah** menjadi "Pro Git Edisi 2". Alasannya, setiap kali Cari ditekan, controller memanggil `muatData()`, lalu DAO menjalankan `SELECT` baru ke database. Aplikasi tidak menyimpan salinan data, sehingga yang tampil selalu isi MySQL saat itu juga.
+
+### Eksperimen 5: kembali ke `BukuDaoMemori.denganContoh()`
+
+Aplikasi **tetap berjalan** walaupun MySQL mati dan menampilkan 5 buku contoh dari memori, karena `BukuDaoMemori` hanya memakai `List` di memori dan tidak membuka koneksi database. Ini menunjukkan controller dan view hanya mengenal interface `BukuDao`, jadi cukup mengganti satu baris di `AplikasiBuku` untuk berpindah antara memori dan MySQL. Setelah percobaan, kode saya kembalikan ke `new BukuDaoJdbc()`.
+
+## Deklarasi Penggunaan AI
+
+Alat: Claude (Anthropic).
+
+Keperluan:
+- Menyiapkan berkas kode Praktikum 2 sampai 6 (`Database`, `DataAksesException`, `BukuDaoJdbc`, `BukuController`, `AplikasiBuku`). Kodenya mengikuti kode di Modul P12; saya menyalinnya ke proyek, menjalankannya, dan memeriksanya.
+- Membantu menjelaskan konsep DAO, JDBC, dan penanganan exception.
+- Menyusun draf jawaban eksperimen, yang kemudian saya cocokkan dengan hasil percobaan di laptop saya.
+
+Setiap eksperimen saya jalankan sendiri, dan saya dapat menjelaskan isi kode yang dikumpulkan.
