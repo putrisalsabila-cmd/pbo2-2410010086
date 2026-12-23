@@ -508,3 +508,28 @@ Keperluan:
 - Menyusun draf jawaban eksperimen, yang kemudian saya cocokkan dengan hasil percobaan di laptop saya.
 
 Setiap eksperimen saya jalankan sendiri, dan saya dapat menjelaskan isi kode yang dikumpulkan.
+
+
+# p13-exception-junit
+
+## Tangkapan Layar Test Results (33 test lulus)
+
+![Test Results 33 test lulus](screenshoots/test-33.png)
+
+`PerpanjanganTest.java` tidak diubah. Method `perpanjang` ditulis di `PeminjamanService`.
+
+## Catatan Hasil Eksperimen Praktikum 6
+
+1. **`DENDA_PER_HARI` diubah menjadi 2000.** Test yang gagal: `kembaliTerlambatDikenaiDenda` (diharapkan 3000, hasilnya 6000) dan dua baris `hitungDendaSesuaiHariTerlambat` (1 hari dan 5 hari, karena hasilnya 2000 dan 10000). Artinya test menjaga agar tarif denda tetap Rp1.000 per hari.
+2. **`Math.max(0, hariTerlambat)` dihapus.** Test yang gagal: satu baris `hitungDendaSesuaiHariTerlambat` untuk -2 hari (diharapkan 0, hasilnya -2000). Artinya buku yang dikembalikan sebelum jatuh tempo malah dihitung denda negatif. `Math.max` memastikan denda tidak pernah di bawah nol.
+3. **Pemeriksaan `sudahKembali()` di `kembalikan` dijadikan komentar.** Test yang gagal: `kembalikanDuaKaliDitolak`, karena pengembalian kedua tidak lagi melempar `AturanPeminjamanException`. Tanpa pemeriksaan ini, stok buku bisa bertambah dua kali.
+4. **`@BeforeEach` pada `PeminjamanServiceTest` dihapus.** Delapan test yang memakai `service`, `bukuDao`, dan `anggota` gagal dengan `NullPointerException` karena data tidak pernah disiapkan. Test `hitungDendaSesuaiHariTerlambat` tetap lulus karena hanya memanggil method static.
+
+Semua kode sudah dikembalikan seperti semula setelah tiap eksperimen.
+
+## Deklarasi Penggunaan AI
+
+Alat yang digunakan: Claude (Anthropic).
+
+Keperluan: membantu menyusun kode awal method `perpanjang`, struktur proyek, dan draf catatan eksperimen. Test dan eksperimen saya jalankan sendiri di komputer saya.
+
