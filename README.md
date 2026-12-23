@@ -514,7 +514,7 @@ Setiap eksperimen saya jalankan sendiri, dan saya dapat menjelaskan isi kode yan
 
 ## Tangkapan Layar Test Results (33 test lulus)
 
-![Test Results 33 test lulus](p13-exception-junit/screenshoots/test-33.png)
+![Test Results 33 test lulus](p13-exception-junit/screenshots/test-33.png)
 
 `PerpanjanganTest.java` tidak diubah. Method `perpanjang` ditulis di `PeminjamanService`.
 
