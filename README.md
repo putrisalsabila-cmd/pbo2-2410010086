@@ -565,3 +565,12 @@ Aplikasi SiPerpus dengan halaman Buku, Anggota, Peminjaman, dan Laporan yang ter
 Alat yang digunakan: Claude (Anthropic).
 
 Keperluan: membantu menyusun kerangka proyek, kode DAO, controller, dan halaman, serta draf jawaban eksperimen. Aplikasi dan test saya jalankan sendiri di komputer saya.
+
+
+## SiPerpus
+## Catatan Hasil Eksperimen Praktikum 4
+
+1. **Kata sandi salah tiga kali.** Percobaan pertama dan kedua menampilkan pesan "Username atau kata sandi salah" beserta sisa percobaan. Pada percobaan ketiga, aplikasi menampilkan pesan bahwa login gagal 3 kali, lalu aplikasi ditutup. `LoginController` menghitung kegagalan dan menutup dialog saat batas `BATAS_PERCOBAAN` (3) tercapai. Karena tidak ada pengguna yang berhasil login, `AplikasiSiPerpus` menjalankan `System.exit(0)`.
+2. **Username `admin` dengan spasi di awal dan akhir.** Login tetap berhasil. Spasi dibuang oleh `username.trim()` pada method `login` di `AutentikasiService` sebelum username dicari di database.
+3. **`config.properties` dipindahkan dari folder JAR.** Muncul pesan "Database tidak dapat dihubungi. Pastikan MySQL aktif dan config.properties sudah benar", dengan detail bahwa file `config.properties` tidak ditemukan. Kelas `Database` membaca file itu saat koneksi dibuka dan melempar `DataAksesException` jika tidak ada, lalu `LoginController` menampilkan pesannya.
+4. **`SELECT SHA2('admin123', 256)`.** Hasilnya sama dengan isi kolom `password_hash` untuk `admin`, yaitu `240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9`. Aplikasi menghitung SHA-256 dari kata sandi yang diketik (`AutentikasiService.hash`), lalu mencocokkannya dengan hash di database. Kata sandi asli tidak pernah disimpan. Hash milik `petugas` berbeda karena kata sandinya berbeda.
